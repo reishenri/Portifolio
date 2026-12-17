@@ -1,3 +1,4 @@
+import { useLang } from "../i18n";
 import { ArrowRight, ExternalLink, Github } from "lucide-react";
 
 const projects = [
@@ -31,16 +32,17 @@ const projects = [
 ];
 
 export const Projects = () => {
+  const { t, lang, toggle } = useLang();
   return (
     <section id="work" className="py-24 px-4 relative">
       <div className="container mx-auto max-w-5xl">
         <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
           {" "}
-          Projetos <span className="text-primary"> em Destaque </span>
+          {t("Projetos")} <span className="text-primary"> {t("em Destaque")} </span>
         </h2>
 
         <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Aqui estão alguns dos meus projetos recentes, desenvolvidos com foco em arquitetura eficiente, performance e uma experiência de usuário consistente.
+          {t("Aqui estão alguns dos meus projetos recentes, desenvolvidos com foco em arquitetura eficiente, performance e uma experiência de usuário consistente.")}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -61,16 +63,16 @@ export const Projects = () => {
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.tags.map((tag) => (
                     <span className="px-2 py-1 text-xs font-medium border rounded-full bg-secondary text-secondary-foreground">
-                      {tag}
+                      {t(tag)}
                     </span>
                   ))}
                 </div>
 
                 <h3 className="text-xl font-semibold mb-1">
-                  {project.title}
+                  {t(project.title)}
                 </h3>
                 <p className="text-muted-foreground text-sm mb-4">
-                  {project.description}
+                  {t(project.description)}
                 </p>
                 <div className="flex justify-between items-center">
                   <div className="flex space-x-3">
@@ -101,7 +103,7 @@ export const Projects = () => {
             target="_blank"
             href="https://github.com/reishenri"
           >
-            Confira meu GitHub <ArrowRight size={16} />
+            {t("Confira meu GitHub")} <ArrowRight size={16} />
           </a>
         </div>
       </div>

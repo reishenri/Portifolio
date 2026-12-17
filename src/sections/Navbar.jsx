@@ -1,28 +1,35 @@
+import { useLang } from "../i18n";
 import { useState } from "react";
 import { motion } from "framer-motion";
 
 function Navigation() {
+  const { t, lang, toggle } = useLang();
   return (
     <ul className="nav-ul">
       <li className="nav-li">
         <a className="nav-link" href="#home">
-          Início
+          {t("Início")}
         </a>
       </li>
       <li className="nav-li">
         <a className="nav-link" href="#about">
-          Sobre
+          {t("Sobre")}
         </a>
       </li>
       <li className="nav-li">
         <a className="nav-link" href="#work">
-          Projetos
+          {t("Projetos")}
         </a>
       </li>
       <li className="nav-li">
         <a className="nav-link" href="#contact">
-          Contato
+          {t("Contato")}
         </a>
+      </li>
+      <li className="nav-li">
+        <button type="button" onClick={toggle} aria-label="PT / EN" className="cursor-pointer rounded-full border border-lavender/60 px-3 text-sm text-lavender">
+          {lang === "en" ? "PT" : "EN"}
+        </button>
       </li>
     </ul>
   );

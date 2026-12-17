@@ -1,3 +1,4 @@
+import { useLang } from "../i18n";
 
 import { useState } from "react";
 import {
@@ -21,13 +22,14 @@ const whatsappMessage = "Olá vim pelo seu portifólio";
 
 const openWhatsApp = () => {
   const url = `https://wa.me/${contactInfo.whatsapp}?text=${encodeURIComponent(
-    whatsappMessage
+    document.documentElement.lang === "en" ? "Hi, I came from your portfolio" : whatsappMessage
   )}`;
 
   window.open(url, "_blank", "noopener,noreferrer");
 };
 
 const Contact = () => {
+  const { t, lang, toggle } = useLang();
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -72,7 +74,7 @@ const Contact = () => {
         className="absolute inset-0 -z-10"
         quantity={70}
         ease={80}
-        color="#ffffff"
+        color={lang === "en" ? "#a5e8ff" : "#e6d6ff"}
         refresh
       />
 
@@ -80,15 +82,15 @@ const Contact = () => {
         <div className="rounded-2xl border border-white/10 bg-primary p-6 sm:p-8">
           <div className="mb-6 flex items-center justify-between">
             <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-white/70">
-              Contatos
+              {t("Contatos")}
             </h2>
 
             <div className="flex gap-3">
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                aria-label="Copiar e-mail"
-                title={copied ? "E-mail copiado" : "Copiar e-mail"}
+                aria-label={t("Copiar e-mail")}
+                title={t(copied ? "E-mail copiado" : "Copiar e-mail")}
                 className={iconButtonClass}
               >
                 {copied ? <Check size={17} /> : <Copy size={17} />}
@@ -97,7 +99,7 @@ const Contact = () => {
               <button
                 type="button"
                 onClick={openWhatsApp}
-                aria-label="Conversar pelo WhatsApp"
+                aria-label={t("Conversar pelo WhatsApp")}
                 title="WhatsApp"
                 className={iconButtonClass}
               >
@@ -114,7 +116,7 @@ const Contact = () => {
 
               return (
                 <div
-                  key={item.label}
+                  key={t(item.label)}
                   className="flex items-center gap-4"
                 >
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-black/30 text-lavender">
@@ -123,7 +125,7 @@ const Contact = () => {
 
                   <div className="min-w-0 flex-1">
                     <p className="mb-1 text-[10px] font-semibold tracking-[0.25em] text-white/50 sm:text-xs">
-                      {item.label}
+                      {t(item.label)}
                     </p>
 
                     {item.action ? (

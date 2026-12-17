@@ -61,15 +61,15 @@ body {
 }
 
 .text-primary {
-  color: #7c3aed; 
+  color: var(--accent); 
 }
 
 .border-primary {
-  border-color: #7c3aed;
+  border-color: var(--accent);
 }
 
 .bg-primary\/10 {
-  background-color: rgba(124, 58, 237, 0.1);
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .text-muted-foreground {
@@ -80,7 +80,7 @@ body {
 .cosmic-button {
   padding: 0.75rem 1.5rem;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #7c3aed, #3b82f6);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
   color: white;
   font-weight: 500;
   transition: transform 0.2s ease, box-shadow 0.3s ease;
@@ -88,17 +88,17 @@ body {
 
 .cosmic-button:hover {
   transform: scale(1.05);
-  box-shadow: 0 0 20px rgba(124, 58, 237, 0.6);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
 .gradient-border {
-  border: 1px solid rgba(124, 58, 237, 0.3);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   border-radius: 1rem;
   transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
 .card-hover:hover {
-  border-color: #7c3aed;
+  border-color: var(--accent);
   transform: translateY(-4px);
 }
 
@@ -186,3 +186,33 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+/*do violeta em pt para azul em ingles */
+/*depois escolher uma paleta melhor pra esse esquema */
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #7c3aed; }
+@property --accent-2 { syntax: "<color>"; inherits: true; initial-value: #3b82f6; }
+@property --color-primary { syntax: "<color>"; inherits: true; initial-value: #030412; }
+@property --color-midnight { syntax: "<color>"; inherits: true; initial-value: #06091f; }
+@property --color-navy { syntax: "<color>"; inherits: true; initial-value: #161a31; }
+@property --color-indigo { syntax: "<color>"; inherits: true; initial-value: #1f1e39; }
+@property --color-storm { syntax: "<color>"; inherits: true; initial-value: #282b4b; }
+@property --color-royal { syntax: "<color>"; inherits: true; initial-value: #5c33cc; }
+@property --color-lavender { syntax: "<color>"; inherits: true; initial-value: #7a57db; }
+:root {
+  --accent: #7c3aed;
+  --accent-2: #3b82f6;
+  transition: --accent .8s ease, --accent-2 .8s ease, --color-primary .8s ease, --color-midnight .8s ease, --color-navy .8s ease, --color-indigo .8s ease, --color-storm .8s ease, --color-royal .8s ease, --color-lavender .8s ease;
+}
+html[lang="en"] {
+  --accent: #2563eb;
+  --accent-2: #06b6d4;
+  --color-primary: #020817;
+  --color-midnight: #04122b;
+  --color-navy: #0f2442;
+  --color-indigo: #11264a;
+  --color-storm: #1b365d;
+  --color-royal: #1d4ed8;
+  --color-lavender: #38bdf8;
+}
+.hero-scenery { filter: hue-rotate(0deg); transition: filter .8s ease; }
+html[lang="en"] .hero-scenery { filter: hue-rotate(-55deg) brightness(1.15); }
